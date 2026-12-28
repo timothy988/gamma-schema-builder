@@ -1,0 +1,102 @@
+{
+  "$schema": "./gamma.schema.json",
+  "id": "timothy988.schema-builder",
+  "name": "Schema Builder",
+  "description": "Generate a concept map from PDF text (whole PDF, a physical page range, or highlights), including highlights, notes, and figures. Validate nodes and relations and save the schema to a page in the «Schemi» folder with a collapsible Mermaid diagram. On a PDF page, the «PDF Schemas» button opens an overlay with the interactive map of schemas grouped by PDF, where you can collapse branches, zoom, view relations, rename/add/delete nodes, and drag nodes while saving the layout. The map is also available as a tab. Choose any model offered by Gamma, including LiteLLM/OpenAI-compatible connections, and customize the schema generation prompt.",
+  "version": "1.0.0",
+  "apiVersion": "^2.1.0",
+  "icon": "grid",
+  "activate": true,
+  "permissions": {
+    "ai": "Generate the Mermaid schema from the text and highlights you choose."
+  },
+  "views": [
+    {
+      "id": "map",
+      "title": "PDF Schemas",
+      "location": "tab"
+    },
+    {
+      "id": "builder",
+      "title": "Schema Builder",
+      "location": "tab"
+    },
+    {
+      "id": "map-dialog",
+      "title": "PDF Schemas",
+      "location": "dialog"
+    }
+  ],
+  "actions": [
+    {
+      "id": "flowchart",
+      "title": "Generate concept schema",
+      "chat": {
+        "description": "Generate a validated JSON concept graph (nodes, labeled relations, groups) from the selected text and highlights.",
+        "changes": true,
+        "arguments": {
+          "scope": {
+            "type": "string",
+            "description": "Selection type: range, chapter, folder, label, highlights, page. Default: range.",
+            "choices": [
+              "page",
+              "range",
+              "chapter",
+              "folder",
+              "label",
+              "highlights"
+            ]
+          },
+          "page_id": {
+            "type": "string",
+            "description": "Page ID for scope=page or scope=range (with to_page_id)."
+          },
+          "to_page_id": {
+            "type": "string",
+            "description": "ID of the last page in the range (book order, or bounded by start_marker/end_marker)."
+          },
+          "start_marker": {
+            "type": "string",
+            "description": "Chapter marker: text of a block that opens the chapter."
+          },
+          "end_marker": {
+            "type": "string",
+            "description": "Chapter marker: text of a block that closes the chapter."
+          },
+          "folder": {
+            "type": "string",
+            "description": "Folder ID or name (also a path like 'A / B'); includes subfolders."
+          },
+          "label": {
+            "type": "string",
+            "description": "Label ID or name."
+          },
+          "pages": {
+            "type": "strings",
+            "description": "Page IDs (for an explicit range) or highlight/note blocks (for scope=highlights)."
+          },
+          "highlight_ids": {
+            "type": "strings",
+            "description": "Highlight/note block IDs for scope=highlights."
+          },
+          "depth": {
+            "type": "integer",
+            "description": "Schema depth: 1 essential, 2 detailed (default), 3 comprehensive."
+          },
+          "language": {
+            "type": "string",
+            "description": "Label language (default: italiano; alternative: inglese).",
+            "choices": [
+              "italiano",
+              "inglese"
+            ]
+          },
+          "extra": {
+            "type": "string",
+            "description": "Extra instructions for the generator."
+          }
+        }
+      }
+    }
+  ]
+}
